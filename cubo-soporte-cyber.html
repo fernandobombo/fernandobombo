@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dado de Soporte</title>
+
+<style>
+body {
+    margin: 0;
+    background: #080810;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #0ff;
+}
+
+h2 {
+    margin-top: 20px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px #0ff;
+}
+
+.scene {
+    width: 260px;
+    height: 260px;
+    perspective: 900px;
+    margin-top: 40px;
+}
+
+#cube {
+    width: 180px;
+    height: 180px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-25deg) rotateY(-35deg);
+    transition: transform 3s cubic-bezier(.17,.67,.18,.99);
+}
+
+.face {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: #111;
+    /* Borde ahora con color neón */
+    border: 2px solid #0ff;
+    box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px;
+    box-sizing: border-box;
+    color: #0ff;
+}
+
+.face::before {
+    content: "☺";
+    position: absolute;
+    top: 5px;
+    font-size: 20px;
+    color: #0ff;
+}
+
+.front { transform: translateZ(90px); }
+.back { transform: rotateY(180deg) translateZ(90px); }
+.right { transform: rotateY(90deg) translateZ(90px); }
+.left { transform: rotateY(-90deg) translateZ(90px); }
+.top { transform: rotateX(90deg) translateZ(90px); }
+.bottom { transform: rotateX(-90deg) translateZ(90px); }
+
+button {
+    margin-top: 40px;
+    padding: 14px 35px;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 4px;
+    background: #000;
+    color: #0ff;
+    border: 2px solid #0ff;
+    text-shadow: 0 0 5px #0ff;
+    box-shadow: 0 0 10px #0ff;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0ff;
+    color: #000;
+    box-shadow: 0 0 20px #0ff;
+}
+
+#resultado {
+    margin-top: 30px;
+    font-size: 24px;
+    font-weight: bold;
+    background: #000;
+    color: #0ff;
+    padding: 20px;
+    border: 1px solid #0ff;
+    min-height: 40px;
+    text-align: center;
+    max-width: 80%;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Dado de Soporte</h2>
+
+<div class="scene">
+    <div id="cube">
+        <div class="face front">Es un problema general</div>
+        <div class="face back">Demora en impactar el cambio, esperá 5</div>
+        <div class="face right">Lo estamos viendo</div>
+        <div class="face left">Enviá a soporte una captura del error</div>
+        <div class="face top">Reiniciá el equipo</div>
+        <div class="face bottom">Es un problema en el server</div>
+    </div>
+</div>
+
+<button onclick="tirar()">🎲 Tirar dado</button>
+<div id="resultado">Presione "Tirar dado"</div>
+
+<script>
+const cube = document.getElementById("cube");
+const resultado = document.getElementById("resultado");
+
+const caras = [
+    { texto: "Es un problema general", rot: "rotateX(0deg) rotateY(0deg)" },
+    { texto: "Demora en impactar el cambio, esperá 5", rot: "rotateY(180deg)" },
+    { texto: "Lo estamos viendo", rot: "rotateY(-90deg)" },
+    { texto: "Enviá a soporte una captura del error", rot: "rotateY(90deg)" },
+    { texto: "Reiniciá el equipo", rot: "rotateX(-90deg)" },
+    { texto: "Es un problema en el server", rot: "rotateX(90deg)" }
+];
+
+function tirar() {
+    resultado.innerHTML = "Girando...";
+    let vueltasX = 720 + Math.floor(Math.random() * 720);
+    let vueltasY = 720 + Math.floor(Math.random() * 720);
+    cube.style.transition = "transform 3s ease-in-out";
+    cube.style.transform = `rotateX(${vueltasX}deg) rotateY(${vueltasY}deg)`;
+
+    setTimeout(() => {
+        const numero = Math.floor(Math.random() * 6);
+        cube.style.transition = "transform 1s ease-out";
+        cube.style.transform = caras[numero].rot;
+        resultado.innerHTML = caras[numero].texto;
+    }, 3000);
+}
+</script>
+</body>
+</html>
